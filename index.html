@@ -18,6 +18,7 @@ html{height:100%}body{margin:0;min-height:100%;font-family:Cairo,Tahoma,sans-ser
 .tag{text-align:center;font-size:20px;color:#fff;text-shadow:0 2px 8px #0005;margin-bottom:30px}
 .b3{--c:#7c4dff;border:0;border-radius:18px;padding:12px 22px;font:inherit;font-weight:900;font-size:18px;color:#fff;background:linear-gradient(var(--c),var(--c));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 12px 20px #0004,inset 0 2px 0 #fff6;cursor:pointer;transition:.1s}
 .b3:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 55%,#000),inset 0 2px 0 #fff6}
+.b3:disabled{opacity:.5;cursor:not-allowed}
 .big{display:block;margin:0 auto;font-size:26px;padding:16px 44px;--c:#ff5fa2;animation:pl 1.4s infinite}@keyframes pl{50%{transform:scale(1.07);filter:brightness(1.15)}}
 .pl{display:flex;align-items:center;gap:12px;background:var(--cd);border-radius:22px;padding:10px 14px;box-shadow:0 6px 18px #0002;backdrop-filter:blur(8px)}
 .av{font-size:40px}.pl>div{flex:1}.xb,.tb{height:12px;border-radius:9px;background:#0002;overflow:hidden}.xb i,.tb i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff5fa2);transition:width .5s}
@@ -60,17 +61,6 @@ html{height:100%}body{margin:0;min-height:100%;font-family:Cairo,Tahoma,sans-ser
 .c4 .cell{width:44px;height:44px;border-radius:50%;background:#0b0630;box-shadow:inset 0 3px 6px #000a;transition:.2s}
 .c4 .cell.r{background:radial-gradient(circle at 35% 30%,#ff8a8a,#ef4565 60%,#7f1d1d);box-shadow:inset 0 -3px 6px #7f1d1daa,0 2px 4px #0005}
 .c4 .cell.y{background:radial-gradient(circle at 35% 30%,#fff27a,#ffd23f 60%,#a16207);box-shadow:inset 0 -3px 6px #a16207aa,0 2px 4px #0005}
-.mm{display:flex;flex-direction:column;gap:8px;align-items:center;margin:10px 0}
-.mm .rowx{display:flex;gap:8px;align-items:center;justify-content:center;background:#0b0630;padding:8px 12px;border-radius:14px;box-shadow:0 0 12px #a855f766}
-.mm .peg{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;transition:.2s}
-.mm .fb{display:flex;gap:4px;margin-inline-start:8px}
-.mm .dot{width:12px;height:12px;border-radius:50%;background:#ffffff20}
-.mm .dot.b{background:#18b86a;box-shadow:0 0 6px #18b86a}
-.mm .dot.w{background:#ffd23f;box-shadow:0 0 6px #ffd23f}
-.mm .palette{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.mm .palette button{width:44px;height:44px;border-radius:50%;border:3px solid #fff5;cursor:pointer;transition:.15s}
-.mm .palette button:active{transform:scale(.9)}
-.mm .palette button.sel{border-color:#fff;transform:scale(1.15);box-shadow:0 0 18px #fff8}
 </style></head><body>
 <div class="app">
 <section class="scr on" id="s0"><div class="logo">🧠 ١٠٠٠ لغز</div><div class="tag">فكّر... اكتشف... انتصر!</div><button class="b3 big" id="go">▶ ابدأ المغامرة</button></section>
@@ -89,13 +79,13 @@ html{height:100%}body{margin:0;min-height:100%;font-family:Cairo,Tahoma,sans-ser
 const $=s=>document.querySelector(s),AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const WD=[{id:'math',n:167,t:'مملكة الأرقام',i:'🔢',c:'#ff5fa2',d:'ذكاء رياضي'},{id:'logic',n:167,t:'غابة المنطق',i:'🧩',c:'#18b86a',d:'اكتشف النمط'},{id:'eye',n:167,t:'جزيرة الملاحظة',i:'🔍',c:'#ff9f1c',d:'اكتشف المختلف'},{id:'mem',n:167,t:'قلعة الذاكرة',i:'🃏',c:'#8b5cf6',d:'تذكّر الصور'},{id:'lang',n:166,t:'مدينة الحروف',i:'🔤',c:'#0ea5e9',d:'ذكاء لغوي'},{id:'life',n:166,t:'سوق الحياة',i:'💰',c:'#ef4565',d:'نقود وتسوق'}];
 let S={lv:{},xp:0,coins:0,df:1,mu:1};try{Object.assign(S,JSON.parse(localStorage.getItem('p1000v2')||'{}'))}catch(e){}
-WD.push({id:'cube',n:142,t:'معمل المكعبات',i:'🧊',c:'#f59e0b',d:'روبيك وألغاز الحركة'});WD.push({id:'know',t:'جامعة المعرفة',i:'🌍',c:'#14b8a6',d:'ثقافة عامة'});WD.forEach(w=>w.n=125);WD.push({id:'mand',n:100,t:'مرآة الأحلام',i:'🪞',c:'#d946ef',d:'ماندالا متناظرة تبهر العين'},{id:'tet',n:1,t:'بلورات تتريس',i:'💎',c:'#06b6d4',d:'بلوكات كريستالية'});
+WD.push({id:'cube',n:142,t:'معمل المكعبات',i:'🧊',c:'#f59e0b',d:'ألغاز الحركة'});WD.push({id:'know',t:'جامعة المعرفة',i:'🌍',c:'#14b8a6',d:'ثقافة عامة'});WD.forEach(w=>w.n=125);WD.push({id:'mand',n:100,t:'مرآة الأحلام',i:'🪞',c:'#d946ef',d:'ماندالا متناظرة تبهر العين'},{id:'tet',n:1,t:'بلورات تتريس',i:'💎',c:'#06b6d4',d:'بلوكات كريستالية'});
 WD.push({id:'mine',n:60,t:'كانسة الألغام',i:'💣',c:'#ef4444',d:'احذر من الألغام'});
 WD.push({id:'conn',n:60,t:'كونكت فور',i:'🔴',c:'#3b82f6',d:'اربط ٤ ضد الكمبيوتر'});
 WD.push({id:'mast',n:60,t:'ماستر مايند',i:'🧠',c:'#a855f7',d:'اكسر الشيفرة السرية'});
-S.own=S.own||[0,6];if(S.mv!=2){S.mu=0;S.mv=2}S.sk=S.sk||'🦉';WD.forEach(w=>S.lv[w.id]=S.lv[w.id]||1);const save=()=>{try{localStorage.setItem('p1000v2',JSON.stringify(S))}catch(e){}};
+WD.unshift(WD.splice(WD.findIndex(w=>w.id=='cube'),1)[0]);S.own=S.own||[0,6];if(S.mv!=2){S.mu=0;S.mv=2}S.sk=S.sk||'🦉';WD.forEach(w=>S.lv[w.id]=S.lv[w.id]||1);const save=()=>{try{localStorage.setItem('p1000v2',JSON.stringify(S))}catch(e){}};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},ri=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pk=(r,a)=>a[Math.floor(r()*a.length)],sf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* audio — مؤثرات فقط، لا موسيقى خلفية، مفعّلة دائمًا */
+/* audio — مؤثرات فقط */
 let AC;const tone=(f,d=.15,t='sine',v=.15)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}};
 const fx={ok(){[523,659,784].forEach((f,i)=>tone(f,.2,'triangle',.18))},bad(){tone(160,.3,'sawtooth',.12)},tap(){tone(760,.06,'square',.05)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.3,'triangle',.18))}};
 /* fx */
@@ -109,7 +99,7 @@ const DF=['سهل 🟢','متوسط 🟡','صعب 🔴'];
 function home(){clearInterval(G.tm);show('s1');const l=lvl(),a=40*(l-1)**2,b=40*l*l;$('#pn').textContent='المستوى '+AR(l)+' — '+AR(S.xp)+' XP';$('#px').style.width=(S.xp-a)/(b-a)*100+'%';$('#pc').textContent='🪙 '+AR(S.coins);$('.av').innerHTML=MS();
  $('#df').innerHTML=DF.map((t,i)=>`<button class="b3 ${S.df==i?'s':''}" data-i="${i}" style="--c:${['#18b86a','#f59e0b','#ef4565'][i]}">${t}</button>`).join('');
  document.querySelectorAll('#df .b3').forEach(b=>b.onclick=()=>{S.df=+b.dataset.i;save();fx.tap();home()});
- $('#wg').innerHTML=WD.map(w=>`<button class="wc" data-id="${w.id}" style="--c:${w.c}"><div class="ic">${badge(w.c,w.i)}</div><b>${w.t}</b><small>${w.d}</small><div class="xb"><i style="width:${Math.min(1,(S.lv[w.id]-1)/w.n)*100}%"></i></div><small>${w.id=='tet'?'🏆 '+AR(S.hi||0):AR(Math.min(w.n,S.lv[w.id]-1))+'/'+AR(w.n)}</small></button>`).join('');
+ $('#wg').innerHTML=WD.map(w=>`<button class="wc" data-id="${w.id}" style="--c:${w.c}"><div class="ic">${badge(w.c,w.i)}</div><b>${w.t}</b><small>${w.d}${VAR[w.id]?' · '+AR(VAR[w.id].length)+' ألعاب':''}</small><div class="xb"><i style="width:${Math.min(1,(S.lv[w.id]-1)/w.n)*100}%"></i></div><small>${w.id=='tet'?'🏆 '+AR(S.hi||0):AR(Math.min(w.n,S.lv[w.id]-1))+'/'+AR(w.n)}</small></button>`).join('');
  document.querySelectorAll('.wc').forEach(c=>c.onclick=()=>{fx.tap();open(WD.find(w=>w.id==c.dataset.id))});
  }
 $('#go').onclick=()=>{fx.win();home()};$('#bk').onclick=home;
@@ -117,7 +107,7 @@ $('#go').onclick=()=>{fx.win();home()};$('#bk').onclick=home;
 const G={};
 const TS=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]],TC=['#38e8ff','#ffd23f','#c77dff','#4ade80','#ff5d73','#4d7cff','#ff9f43'],TT={on:0};
 const blk=(g,c,x,y,s,a)=>{g.globalAlpha=a;const gr=g.createLinearGradient(x,y,x+s,y+s);gr.addColorStop(0,'#fff');gr.addColorStop(.28,c);gr.addColorStop(1,'#000b');g.fillStyle=gr;g.beginPath();g.roundRect(x+1,y+1,s-2,s-2,s/5);g.fill();g.fillStyle='#fff7';g.beginPath();g.moveTo(x+s*.15,y+s*.15);g.lineTo(x+s*.8,y+s*.15);g.lineTo(x+s*.6,y+s*.35);g.lineTo(x+s*.35,y+s*.35);g.fill();g.globalAlpha=1};
-function open(w){if(w.id=='tet')return tet();G.w=w;render()}
+function open(w){if(w.id=='tet')return tet();if(VAR[w.id])return pickV(w);G.w=w;G.v=null;render()}
 function tet(){
  if(!$('#s3')){$('.app').insertAdjacentHTML('beforeend',`<section class='scr' id='s3'><div class='top'><button class='b3' id='tbk' style='--c:#6b7280'>→</button><b id='tsc' style='color:#fff;flex:1;text-align:center;text-shadow:0 2px 6px #0006'></b><canvas id='tn' width='72' height='48'></canvas><button class='b3' id='tps' style='--c:#f59e0b;padding:8px 12px'>⏸</button></div><div class='st' style='padding:10px;min-height:0'><canvas id='tc' width='300' height='600' style='width:min(80vw,280px);height:auto;border-radius:16px;display:block;margin:auto;background:#120a33;box-shadow:0 0 30px #7c4dff88'></canvas><div class='row' id='tk' style='direction:ltr'></div></div></section>`);}
  TT.on=1;const id=TT.id=(TT.id||0)+1,cv=$('#tc'),g=cv.getContext('2d'),nc=$('#tn').getContext('2d'),W=10,H=20,Z=30;
@@ -145,7 +135,7 @@ function tet(){
 function render(){clearInterval(G.tm);const w=G.w,L=S.lv[w.id];show('s2');$('#ov').classList.remove('on');
  if(L>w.n){$('#st').innerHTML='<div class="q">🏆 أتممت عالم '+w.t+'!</div>';$('#tl').textContent='';return}
  G.L=L;G.h=3;G.lock=0;const p=L/w.n,d=Math.max(1,Math.min(12,Math.ceil(p*10)+[-2,0,2][S.df]));
- G.T=Math.max(9,[44,30,20][S.df]*(1-.45*p));$('#wn').textContent=w.i+' '+w.t;$('#lv').textContent='المرحلة '+AR(L);hearts();
+ G.T=Math.max(9,[44,30,20][S.df]*(1-.45*p));$('#wn').textContent=G.v!=null&&VAR[w.id]?VAR[w.id][G.v][0]+' '+VAR[w.id][G.v][1]:w.i+' '+w.t;$('#lv').textContent='المرحلة '+AR(L);hearts();
  const r=rng(L*7919+w.id.charCodeAt(0)*31+S.df);G.api=api();PL[w.id](d,r,G.api);
  G.t=G.T;G.tot=G.T;G.tm=setInterval(()=>{G.t-=.1;$('#tb i').style.width=Math.max(0,G.t/G.tot*100)+'%';$('#tb').classList.toggle('lo',G.t<6);$('#tl').textContent=AR(Math.ceil(G.t));if(G.t<=0)end(0,'⏰ انتهى الوقت!')},100)}
 const hearts=()=>$('#hr').textContent='❤️'.repeat(G.h)+'🖤'.repeat(3-G.h);
@@ -160,7 +150,7 @@ function end(win,msg){clearInterval(G.tm);G.lock=1;const o=$('#ov'),bx=$('#bx'),
  if(lvl()>l0)setTimeout(()=>toast('🎊 ارتقيت للمستوى '+AR(lvl())+'!'),600);
  if(ch)$('#chs').onclick=function(){this.textContent='💎';this.onclick=null;S.coins+=25;S.xp+=20;save();fx.win();const b=this.getBoundingClientRect();burst(b.x+40,b.y+40,24);toast('🪙 +٢٥ و +٢٠ XP')};
  o.classList.remove('on');toast('⭐'.repeat(s)+'  +'+AR(xp)+' XP');if(ch){S.coins+=25;S.xp+=20;save();setTimeout(()=>toast('🎁 صندوق كنز +٢٥ 🪙 — 💡 '+FACTS[(G.L*5+w.n)%FACTS.length]),1300)}setTimeout(render,ch?2600:900)}
-const FACTS=["القلب يضخ نحو ٧٠٠٠ لتر من الدم يوميًا.","الخوارزمي هو أبو علم الجبر، ومنه جاءت كلمة خوارزمية.","منارة الإسكندرية كانت من عجائب الدنيا السبع.","الدماغ يستهلك نحو ٢٠٪ من طاقة الجسم.","النوم الجيد يثبّت ما تعلمته في الذاكرة.","ابن الهيثم وضع أسس علم البصريات.","الادخار المنتظم يصنع الثروة ولو بمبلغ صغير.","الألغاز تقوّي الذاكرة العاملة وسرعة التفكير.","النحل يتواصل مع بعضه برقصات خاصة.","مكعب روبيك اخترعه المهندس المجري إرنو روبيك عام ١٩٧٤.","الأهرامات بُنيت قبل أكثر من أربعة آلاف عام.","شرب الماء يساعد الدماغ على التركيز.","التدريب اليومي القصير أفضل من ساعات متقطعة.","الضحك يخفف التوتر ويحسّن المزاج.","الصفر من أعظم اختراعات الرياضيات.","الاستراحة القصيرة تزيد التركيز وتُحسّن التعلم."];
+const FACTS=["القلب يضخ نحو ٧٠٠٠ لتر من الدم يوميًا.","الخوارزمي هو أبو علم الجبر، ومنه جاءت كلمة خوارزمية.","منارة الإسكندرية كانت من عجائب الدنيا السبع.","الدماغ يستهلك نحو ٢٠٪ من طاقة الجسم.","النوم الجيد يثبّت ما تعلمته في الذاكرة.","ابن الهيثم وضع أسس علم البصريات.","الادخار المنتظم يصنع الثروة ولو بمبلغ صغير.","الألغاز تقوّي الذاكرة العاملة وسرعة التفكير.","النحل يتواصل مع بعضه برقصات خاصة.","مكعب الألوان السحري هو أحجية ثلاثية الأبعاد شهيرة.","الأهرامات بُنيت قبل أكثر من أربعة آلاف عام.","شرب الماء يساعد الدماغ على التركيز.","التدريب اليومي القصير أفضل من ساعات متقطعة.","الضحك يخفف التوتر ويحسّن المزاج.","الصفر من أعظم اختراعات الرياضيات.","الاستراحة القصيرة تزيد التركيز وتُحسّن التعلم."];
 const OWL=`<svg viewBox='0 0 100 100' class='owl'><defs><radialGradient id='ob' cx='.4' cy='.3' r='.9'><stop offset='0' stop-color='#c98a4b'/><stop offset='1' stop-color='#6b3f1e'/></radialGradient></defs><path d='M20 22l12 10M80 22L68 32' stroke='#6b3f1e' stroke-width='9' stroke-linecap='round'/><ellipse cx='50' cy='58' rx='36' ry='38' fill='url(#ob)' stroke='#4a2a12' stroke-width='3'/><ellipse cx='50' cy='72' rx='22' ry='20' fill='#f6dfb8'/><g class='ey'><circle cx='35' cy='44' r='13' fill='#fff' stroke='#4a2a12' stroke-width='3'/><circle cx='65' cy='44' r='13' fill='#fff' stroke='#4a2a12' stroke-width='3'/><circle cx='37' cy='45' r='6' fill='#222'/><circle cx='63' cy='45' r='6' fill='#222'/><circle cx='39' cy='43' r='2' fill='#fff'/><circle cx='65' cy='43' r='2' fill='#fff'/></g><path d='M44 54l6 10 6-10z' fill='#ffb13d' stroke='#c77700' stroke-width='2' stroke-linejoin='round'/><path d='M14 62q-6 16 8 26M86 62q6 16-8 26' stroke='#4a2a12' stroke-width='5' fill='none' stroke-linecap='round'/></svg>`;
 const MS=()=>S.sk=='🦉'?OWL:S.sk;
 const badge=(c,e)=>`<svg viewBox='0 0 100 100' width='76' height='76'><defs><radialGradient id='g${c.slice(1)}' cx='.35' cy='.25' r='.9'><stop offset='0' stop-color='#fff'/><stop offset='.35' stop-color='${c}'/><stop offset='1' stop-color='#000' stop-opacity='.45'/></radialGradient></defs><circle cx='50' cy='48' r='42' fill='url(#g${c.slice(1)})' stroke='#fff' stroke-width='4'/><ellipse cx='36' cy='26' rx='18' ry='9' fill='#fff' opacity='.45' transform='rotate(-25 36 26)'/><text x='50' y='64' font-size='44' text-anchor='middle'>${e}</text></svg>`;
@@ -253,6 +243,70 @@ let KB,EXT=[];const QX=`في أي قارة تقع مصر؟|أفريقيا|آسي
 كم دقيقة في الساعة؟|٦٠|٣٠|١٠٠|٩٠
 أي كوكب له حلقات مشهورة؟|زحل|المريخ|الأرض|عطارد
 مصدر الضوء الرئيسي للأرض؟|الشمس|القمر|النجوم|المصابيح`;
+/* ===== قائمة أنواع الألعاب لكل عالم ===== */
+const VAR={
+ cube:[['↔️','تحريك الصفوف والأعمدة'],['🔢','المربعات المنزلقة'],['💡','أطفئ الأضواء'],['🔄','تدوير المربعات'],['🗼','أبراج هانوي'],['🧊','الكرة المنزلقة'],['🎨','تبديل الألوان']],
+ math:[['➕','جمع'],['➖','طرح'],['✖️','ضرب'],['🧮','ضرب وجمع']],
+ life:[['🛒','الباقي بعد الشراء'],['🧾','كم قطعة أشتري؟'],['🏷️','الخصومات'],['🐷','الادخار']],
+ lang:[['🔤','رتّب الحروف'],['❓','الحرف الناقص']]
+};
+function pickV(w){const o=$('#ov'),bx=$('#bx');o.classList.add('on');
+ bx.innerHTML=`<h2>${w.i} ${w.t}</h2><div class="hint">اختر اللعبة</div><div class="opts" id="vp"></div><br><button class="b3" id="vx" style="--c:#6b7280">إغلاق</button>`;
+ [['🎲','مزيج متنوّع'],...VAR[w.id]].forEach(([ic,t],i)=>{const b=document.createElement('button');b.className='b3';b.style.cssText=`--c:${i?w.c:'#ff5fa2'};direction:rtl;font-size:16px;padding:12px 6px;${i?'':'grid-column:1/-1'}`;b.innerHTML=`<span style="font-size:26px;display:block">${ic}</span>${t}`;b.onclick=()=>{fx.tap();o.classList.remove('on');G.w=w;G.v=i?i-1:null;render()};$('#vp').appendChild(b)});
+ $('#vx').onclick=()=>o.classList.remove('on')}
+/* ===== ألغاز الحركة الإضافية ===== */
+const CBC=['#ef4565','#ffd23f','#18b86a','#38bdf8','#8b5cf6','#ff9f1c','#ff5fa2','#14b8a6'];
+function CUBE2(t,d,r,A){
+ const st=A.st,E=(g,c,x,f)=>{const e=document.createElement(g);e.style.cssText=c;if(x!=null)e.textContent=x;if(f)e.onclick=f;return e},
+  H=h=>`<div class="hint">${h}</div>`,
+  kb=(box,f)=>{const h=e=>{if(!document.body.contains(box)){document.removeEventListener('keydown',h);return}const k={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3}[e.key];if(k!=null){f(k);e.preventDefault()}};document.addEventListener('keydown',h)};
+ if(t==3){/* تدوير المربعات ٢×٢ */
+  const n=d>7?4:3,z=Math.min(66,Math.floor(300/n)-8),s=z+6,W=n*s-6,b=[...Array(n*n).keys()].map(x=>x+1),
+   rot=(x,y)=>{const a=y*n+x,c=a+1,e=a+n+1,f=a+n,o=[b[a],b[c],b[e],b[f]];b[c]=o[0];b[e]=o[1];b[f]=o[2];b[a]=o[3]},ok=()=>b.every((v,i)=>v==i+1);
+  for(let k=0;k<2+Math.ceil(d*1.3);k++)rot(ri(r,0,n-2),ri(r,0,n-2));while(ok())rot(0,0);
+  st.innerHTML=H('اضغط ⟳ ليدور المربعات الأربعة حوله، ثم رتّب الأرقام 🔄');
+  const box=E('div',`position:relative;direction:ltr;width:${W}px;height:${W}px;margin:18px auto`),tl={};
+  for(let v=1;v<=n*n;v++){tl[v]=E('div',`position:absolute;width:${z}px;height:${z}px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:${z*.45}px;color:#fff;background:linear-gradient(135deg,#9b7bff,#38bdf8);box-shadow:0 4px 0 #0004;transition:left .3s,top .3s`,AR(v));box.appendChild(tl[v])}
+  const pos=()=>b.forEach((v,i)=>{tl[v].style.left=i%n*s+'px';tl[v].style.top=(i/n|0)*s+'px'});
+  for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++)box.appendChild(E('button',`position:absolute;z-index:2;left:${(x+1)*s-3-19}px;top:${(y+1)*s-3-19}px;width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:#ff5fa2;color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #0005`,'⟳',()=>{if(G.lock)return;rot(x,y);fx.tap();pos();if(ok())setTimeout(()=>A.hit(1,box),350)}));
+  st.appendChild(box);pos();A.extra(n*8)}
+ else if(t==4){/* أبراج هانوي */
+  const nd=Math.min(6,3+(d>2)+(d>5)+(d>8)),pw=Math.min(100,Math.floor(300/3)-6),P=[[...Array(nd).keys()].map(x=>nd-x),[],[]];let sel=-1,mv=0;
+  st.innerHTML=H('انقل كل الأقراص إلى العمود الأيمن 🗼 ولا تضع قرصًا كبيرًا فوق صغير');
+  const box=E('div','display:flex;gap:8px;justify-content:center;direction:ltr;margin:14px auto'),inf=E('div','font-size:18px;color:var(--mu);margin-top:4px');
+  const dr=()=>{box.innerHTML='';P.forEach((pg,pi)=>{const col=E('div',`position:relative;width:${pw}px;height:${nd*28+26}px;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;padding-bottom:4px;border-radius:14px;cursor:pointer;background:${sel==pi?'#ffd23f66':'#0000001a'}`,null,()=>tp(pi));
+    col.appendChild(E('div','position:absolute;bottom:0;left:50%;width:8px;margin-left:-4px;height:100%;background:#6b5fb0;border-radius:4px'));
+    pg.forEach(v=>col.appendChild(E('div',`position:relative;height:26px;width:${20+v*(pw-26)/nd}px;border-radius:13px;background:${CBC[v%8]};box-shadow:0 3px 0 #0004,inset 0 3px 0 #fff6`)));box.appendChild(col)});
+   inf.textContent='الحركات: '+AR(mv)+' — الأقل: '+AR(2**nd-1)},
+   tp=pi=>{if(G.lock)return;if(sel<0){if(P[pi].length){sel=pi;fx.tap()}}else if(sel==pi)sel=-1;else{const f=P[sel],o=P[pi],v=f[f.length-1];if(!o.length||o[o.length-1]>v){o.push(f.pop());mv++;fx.tap()}else{fx.bad();box.classList.add('sh');setTimeout(()=>box.classList.remove('sh'),350)}sel=-1}dr();if(P[2].length==nd)setTimeout(()=>A.hit(1,box),300)};
+  st.append(box,inf);dr();A.extra(Math.round(2**nd*1.8))}
+ else if(t==5){/* الكرة المنزلقة على الجليد */
+  const n=Math.min(7,5+(d>4)+(d>8)),DX=[0,0,-1,1],DY=[-1,1,0,0],tr=Math.min(3+Math.floor(d/2),7);let best=null;
+  const sl=(x,y,k,w,g)=>{let c=0;for(;;){const nx=x+DX[k],ny=y+DY[k];if(nx<0||ny<0||nx>=n||ny>=n||w[ny*n+nx])break;x=nx;y=ny;c++;if(g&&x==g[0]&&y==g[1])break}return[x,y,c]};
+  for(let a=0;a<400&&!best;a++){const w=Array.from({length:n*n},()=>r()<.2?1:0),x0=ri(r,0,n-1),y0=ri(r,0,n-1);w[y0*n+x0]=0;
+   const D={[y0*n+x0]:0},q=[[x0,y0]];for(let i=0;i<q.length;i++){const[x,y]=q[i];for(let k=0;k<4;k++){const[a2,b2,c]=sl(x,y,k,w);if(c&&D[b2*n+a2]==null){D[b2*n+a2]=D[y*n+x]+1;q.push([a2,b2])}}}
+   const far=Object.entries(D).filter(([k,v])=>v>=tr);if(far.length){const k=+pk(r,far)[0];best={w,x0,y0,gx:k%n,gy:k/n|0}}}
+  if(!best)best={w:Array(n*n).fill(0),x0:0,y0:n-1,gx:n-1,gy:n-1};
+  const{w,x0,y0,gx,gy}=best,z=Math.min(54,Math.floor(300/n)-4),s=z+3,Wd=n*s-3;let bx=x0,by=y0,busy=0;
+  st.innerHTML=H('اسحب أو اضغط الأسهم: الكرة تنزلق حتى تصطدم بجدار ⭐ أوصلها إلى النجمة');
+  const box=E('div',`position:relative;direction:ltr;width:${Wd}px;height:${Wd}px;margin:12px auto;touch-action:none;background:#7dd3fc55;border-radius:12px`);
+  for(let i=0;i<n*n;i++){const x=i%n,y=i/n|0;box.appendChild(E('div',`position:absolute;left:${x*s}px;top:${y*s}px;width:${z}px;height:${z}px;border-radius:9px;display:grid;place-items:center;font-size:${z*.6}px;${w[i]?'background:linear-gradient(135deg,#475569,#1e293b);box-shadow:0 3px 0 #0006':'background:#ffffffaa'}`,i==gy*n+gx?'⭐':''))}
+  const ball=E('div',`position:absolute;z-index:2;width:${z*.7}px;height:${z*.7}px;margin:${z*.15}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff5fa2 50%,#7a1f4b);box-shadow:0 3px 6px #0006;transition:left .25s ease-out,top .25s ease-out;left:${bx*s}px;top:${by*s}px`);box.appendChild(ball);
+  const go=k=>{if(G.lock||busy)return;const[nx,ny,c]=sl(bx,by,k,w,[gx,gy]);if(!c){fx.bad();return}bx=nx;by=ny;ball.style.left=bx*s+'px';ball.style.top=by*s+'px';fx.tap();busy=1;setTimeout(()=>{busy=0;if(bx==gx&&by==gy)A.hit(1,ball)},280)};
+  let tx=0,ty=0;box.ontouchstart=e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY};box.ontouchend=e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>24)go(Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?1:0))};
+  const pad=E('div','display:flex;gap:10px;justify-content:center;direction:ltr;margin-top:6px');[['◀',2],['▲',0],['▼',1],['▶',3]].forEach(([c,k])=>{const b=E('button','',c,()=>go(k));b.className='b3';b.style.cssText='--c:#8b5cf6;width:56px;padding:10px 0';pad.appendChild(b)});
+  st.append(box,pad);kb(box,go);A.extra(15)}
+ else{/* تبديل الألوان */
+  const n=Math.min(8,4+Math.floor(d/2)),z=Math.min(44,Math.floor(300/n)-8),s=z+8,tg=sf(r,[...Array(n).keys()]);let b=tg.slice(),sel=-1;
+  for(let a=0;a<20&&b.join()==tg.join();a++)b=sf(r,tg);
+  st.innerHTML=H('بدّل كرتين متجاورتين حتى يطابق الصف الترتيب الهدف 🎨');
+  const T=E('div','display:flex;gap:6px;justify-content:center;direction:ltr;margin:4px 0 16px');tg.forEach(v=>T.appendChild(E('div',`width:${z*.6}px;height:${z*.6}px;border-radius:50%;background:${CBC[v]};box-shadow:0 2px 0 #0004`)));
+  const box=E('div',`position:relative;direction:ltr;width:${n*s-8}px;height:${z+12}px;margin:10px auto`),bl={};
+  tg.forEach(v=>{bl[v]=E('div',`position:absolute;top:8px;width:${z}px;height:${z}px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,${CBC[v]} 55%,#0006);box-shadow:0 4px 0 #0004;transition:left .25s,transform .15s`,null,()=>tp(v));box.appendChild(bl[v])});
+  const pos=()=>b.forEach((v,i)=>{bl[v].style.left=i*s+'px';bl[v].style.transform=sel==v?'translateY(-10px) scale(1.12)':''}),
+   tp=v=>{if(G.lock)return;if(sel<0)sel=v;else if(sel==v)sel=-1;else{const i=b.indexOf(sel),j=b.indexOf(v);if(Math.abs(i-j)==1){[b[i],b[j]]=[b[j],b[i]];sel=-1;fx.tap()}else sel=v}pos();if(b.join()==tg.join())setTimeout(()=>A.hit(1,box),350)};
+  st.append(E('div','font-size:14px;color:var(--mu)','🎯 الهدف'),T,box);pos();A.extra(n*5)}
+}
 const PL={
 mand(d,r,A){const n=Math.min(5,3+(d>3)+(d>7)),m=2*n,k=2+(d>4)+(d>8),CL=['#0b0630','#ff4fa3','#4dd0ff','#ffd23f','#7cff6b'],T=Array.from({length:n},()=>Array.from({length:n},()=>ri(r,0,k))),U=Array.from({length:n},()=>Array(n).fill(0)),q=v=>v<n?v:m-1-v,z=Math.min(46,Math.floor(290/m));T[0][0]=T[0][0]||1;
  const mk=(s,f)=>{const g=document.createElement('div');g.className='gr';g.style.cssText=`grid-template-columns:repeat(${m},${s}px);gap:2px;padding:6px;border-radius:18px;background:#0b0630;box-shadow:0 0 24px #7c4dff88;width:fit-content`;for(let j=0;j<m;j++)for(let i=0;i<m;i++){const c=document.createElement('div');c.style.cssText=`width:${s}px;height:${s}px;border-radius:50%;transition:.25s;cursor:pointer`;c.dataset.i=i;c.dataset.j=j;if(f)c.onclick=()=>f(q(i),q(j));g.appendChild(c)}return g},
@@ -262,9 +316,9 @@ mand(d,r,A){const n=Math.min(5,3+(d>3)+(d>7)),m=2*n,k=2+(d>4)+(d>8),CL=['#0b0630
  tg.style.margin='4px auto';bd.style.margin='12px auto';A.st.append(tg,bd);paint(tg,T);paint(bd,U);A.extra(40)},
 know(d,r,A){if(!KB){const C=CAP.split(',').map(x=>x.split(':')),O=OPP.split(',').map(x=>x.split(':')),K=[];C.forEach(([c,p])=>{K.push(['ما عاصمة '+c+'؟','🌍 جغرافيا',p,C.map(x=>x[1])]);K.push([p+' هي عاصمة أي دولة؟','🌍 جغرافيا',c,C.map(x=>x[0])])});O.forEach(([a,b])=>K.push(['ما ضد كلمة «'+a+'»؟','🔤 لغة',b,O.map(x=>x[1])]));PLN.forEach((p,i)=>K.push(['ما ترتيب كوكب '+p+' من الشمس؟','🪐 فلك',AR(i+1),'١,٢,٣,٤,٥,٦,٧,٨'.split(',')]));SC.split('\n').forEach(s=>{const[q,...o]=s.split('|');K.push([q,'🔬 علوم',o[0],o])});QX.split('\n').concat(EXT).forEach(s=>{const[q,...o]=s.split('|');if(o.length>3)K.push([q,'🧠 ثقافة',o[0],o])});KB=sf(rng(7),K)}
  const[q,h,a,pool]=KB[(G.L-1)%KB.length],op=new Set([a]);for(const x of sf(r,pool)){if(op.size>=4)break;op.add(x)}A.ch(q,h,a,sf(r,[...op]))},
-cube(d,r,A){const t=ri(r,0,2),n=t==2?Math.min(5,3+(d>5)+(d>9)):d>8?4:3,st=A.st,U=(x,c,f)=>{const e=document.createElement('div');e.style.cssText=c;e.textContent=x||'';if(f)e.onclick=f;return e},
+cube(d,r,A){const t=G.v!=null?G.v:(G.L-1)%7,n=t==2?Math.min(5,3+(d>5)+(d>9)):d>8?4:3,st=A.st,U=(x,c,f)=>{const e=document.createElement('div');e.style.cssText=c;e.textContent=x||'';if(f)e.onclick=f;return e},
  nb=i=>{const x=i%n,y=i/n|0,o=[];if(x>0)o.push(i-1);if(x<n-1)o.push(i+1);if(y>0)o.push(i-n);if(y<n-1)o.push(i+n);return o},z=Math.min(66,Math.floor(300/(n+1))-6);
- st.innerHTML=`<div class="hint">${['حرّك الصفوف والأعمدة ليصبح كل صف بلون واحد 🧊','رتّب الأرقام بتحريك المربعات 🔢','أطفئ كل الأضواء 💡'][t]}</div><div class="gr" style="grid-template-columns:repeat(${t?n:n+1},${z}px)"></div>`;const g=st.lastChild;A.extra(n*6);
+ st.innerHTML=`<div class="hint">${['حرّك الصفوف والأعمدة ليصبح كل صف بلون واحد 🧊','رتّب الأرقام بتحريك المربعات 🔢','أطفئ كل الأضواء 💡'][t]||''}</div><div class="gr" style="grid-template-columns:repeat(${t?n:n+1},${z}px)"></div>`;const g=st.lastChild;A.extra(n*6);
  const CB=`width:${z}px;height:${z}px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:${z*.45}px;color:#fff;cursor:pointer;transition:.2s;`;
  if(t==0){const CL=['#ff5fa2','#38bdf8','#ffd23f','#18b86a'],b=Array.from({length:n},(_,i)=>Array(n).fill(i%4)),mv=(k,i)=>{if(!k)b[i].push(b[i].shift());else{const f=b[0][i];for(let j=0;j<n-1;j++)b[j][i]=b[j+1][i];b[n-1][i]=f}},ok=()=>b.every(R=>R.every(c=>c==R[0])),AB=CB+'background:#6b7280;box-shadow:0 4px 0 #0005;';
   for(let k=0;k<3+d;k++)mv(ri(r,0,1),ri(r,0,n-1));while(ok())mv(1,ri(r,0,n-1));
@@ -272,9 +326,9 @@ cube(d,r,A){const t=ri(r,0,2),n=t==2?Math.min(5,3+(d>5)+(d>9)):d>8?4:3,st=A.st,U
  else if(t==1){const b=[...Array(n*n).keys()].map(x=>x+1);b[n*n-1]=0;let e=n*n-1,pv=-1;const sw=j=>{b[e]=b[j];b[j]=0;e=j},ok=()=>b.every((v,i)=>v==(i+1)%(n*n));
   for(let k=0;k<12+d*6;k++){const j=pk(r,nb(e).filter(x=>x!=pv));pv=e;sw(j)}if(ok())sw(nb(e)[0]);
   const dr=()=>{g.innerHTML='';b.forEach((v,i)=>g.appendChild(U(v?AR(v):'',CB+(v?'background:linear-gradient(135deg,#9b7bff,#38bdf8);box-shadow:0 4px 0 #0004':''),()=>{if(nb(e).includes(i)){sw(i);fx.tap();dr();ok()&&A.hit(1,g)}})))};dr()}
- else{const b=Array(n*n).fill(0),tg=i=>[i,...nb(i)].forEach(j=>b[j]^=1);sf(r,[...b.keys()]).slice(0,2+Math.floor(d/2)).forEach(tg);if(b.every(v=>!v))tg(0);
-  const dr=()=>{g.innerHTML='';b.forEach((v,i)=>g.appendChild(U('',CB+(v?'background:#ffd23f;box-shadow:0 0 18px #ffd23f':'background:#3b3a66'),()=>{tg(i);fx.tap();dr();b.every(x=>!x)&&A.hit(1,g)})))};dr()}},
-math(d,r,A){const m=8*d,k=ri(r,0,d<3?1:d<6?2:3);let q,a;
+ else if(t==2){const b=Array(n*n).fill(0),tg=i=>[i,...nb(i)].forEach(j=>b[j]^=1);sf(r,[...b.keys()]).slice(0,2+Math.floor(d/2)).forEach(tg);if(b.every(v=>!v))tg(0);
+  const dr=()=>{g.innerHTML='';b.forEach((v,i)=>g.appendChild(U('',CB+(v?'background:#ffd23f;box-shadow:0 0 18px #ffd23f':'background:#3b3a66'),()=>{tg(i);fx.tap();dr();b.every(x=>!x)&&A.hit(1,g)})))};dr()}else CUBE2(t,d,r,A)},
+math(d,r,A){const m=8*d,k=G.v!=null?G.v:ri(r,0,d<3?1:d<6?2:3);let q,a;
  if(!k){const x=ri(r,2,m+9),y=ri(r,2,m+9);q=`${x} + ${y}`;a=x+y}else if(k==1){const x=ri(r,m,2*m+10),y=ri(r,2,m);q=`${x} − ${y}`;a=x-y}else if(k==2){const x=ri(r,2,6+d),y=ri(r,2,9);q=`${x} × ${y}`;a=x*y}else{const x=ri(r,2,9+d),y=ri(r,2,9),z=ri(r,1,m);q=`${x} × ${y} + ${z}`;a=x*y+z}
  A.ch(q+' = ؟','احسب الناتج بسرعة ⚡',a,near(r,a,4,3+d),1)},
 logic(d,r,A){const E=['🔴','🟡','🟢','🔵','🟣','🟠','⭐','❤️','🔷','🍀','🍎','🐟'],u=Math.min(4,2+Math.floor(d/4)),es=sf(r,E);let un=es.slice(0,u);if(d>=5&&r()<.5)un=[es[0],es[1],es[2],es[1]];
@@ -289,10 +343,10 @@ mem(d,r,A){const pr=[2,3,4,5,6,8][Math.min(5,Math.floor(d/2.2))],n=pr*2,cols={4:
   c.onclick=()=>{if(bz||c.classList.contains('f'))return;fx.tap();c.classList.add('f');op.push([c,e]);if(op.length==2){bz=1;const[[c1,e1],[c2,e2]]=op;op=[];if(e1==e2){fx.ok();c1.classList.add('m');c2.classList.add('m');bz=0;if(++md==pr)A.hit(1,c2)}else setTimeout(()=>{c1.classList.remove('f');c2.classList.remove('f');bz=0},650)}};g.appendChild(c)})},
 lang(d,r,A){const B=[["قلم","أداة للكتابة"],["بحر","مسطح مائي مالح"],["قمر","يدور حول الأرض"],["شمس","نجم يمنحنا الضوء"],["نهر","يجري فيه الماء العذب"],["كتاب","صديق القارئ"],["نجوم","تتلألأ ليلًا"],["هرم","من عجائب مصر"],["مدرسة","مكان التعلم"],["صحراء","أرض جافة واسعة"],["ذاكرة","نحفظ بها المعلومات"],["كوكب","يدور حول الشمس"],["حاسوب","جهاز إلكتروني ذكي"],["بركان","جبل ينفث الحمم"],["محيط","أكبر من البحر"],["جاذبية","تشدّنا نحو الأرض"],["حضارة","تقدّم الشعوب"],["هندسة","علم الأشكال"],["كيمياء","علم المواد"],["فيزياء","علم المادة والحركة"],["جغرافيا","علم الخرائط"],["رياضيات","لغة الأرقام"],["مكتبة","بيت الكتب"],["طائرة","تحلّق في السماء"],["غابة","أشجار كثيرة وحيوانات"],["سفينة","تبحر في البحر"],["ساعة","تعرّفنا بالوقت"],["مطر","ماء ينزل من السحاب"],["جبل","مرتفع عالٍ من الأرض"],["كهرباء","تضيء المصابيح"],["تلسكوب","يرى النجوم البعيدة"],["مهندس","يصمّم المباني"],["طبيب","يعالج المرضى"],["ذكاء","قدرة العقل على الفهم"],["معلم","يعلّم التلاميذ"],["قارة","أفريقيا وآسيا مثال"],["عاصفة","رياح شديدة"],["مزرعة","تُزرع فيها المحاصيل"],["صاروخ","ينطلق إلى الفضاء"],["فيتامين","غذاء يحمي الجسم"]].sort((a,b)=>a[0].length-b[0].length),
  i=Math.min(B.length-1,Math.floor(d/12*B.length*.8)+ri(r,0,3)),[w,h]=B[i],ch=[...w];
- if(d>1&&r()<.4){const k=ri(r,0,ch.length-1),L='ابتثجحخدرزسشصطعفقكلمنهوي',op=new Set([ch[k]]);while(op.size<4)op.add(L[ri(r,0,L.length-1)]);return A.ch(ch.map((c,j)=>j==k?'＿':c).join(' '),'💡 '+h+' — ما الحرف الناقص؟',ch[k],sf(r,[...op]))}
+ if(G.v==1||(G.v==null&&d>1&&r()<.4)){const k=ri(r,0,ch.length-1),L='ابتثجحخدرزسشصطعفقكلمنهوي',op=new Set([ch[k]]);while(op.size<4)op.add(L[ri(r,0,L.length-1)]);return A.ch(ch.map((c,j)=>j==k?'＿':c).join(' '),'💡 '+h+' — ما الحرف الناقص؟',ch[k],sf(r,[...op]))}
  let sh=ch;for(let t=0;t<20&&sh.join('')==w;t++)sh=sf(r,ch);A.st.innerHTML=`<div class="hint">💡 ${h}</div><div class="row" id="sl"></div><div class="row" id="tl2"></div>`;let cu=[];const sl=$('#sl'),dr=()=>sl.innerHTML=ch.map((_,j)=>`<div class="sl ${cu[j]?'f':''}">${cu[j]?cu[j].c:''}</div>`).join('');
  sh.forEach(c=>{const b=document.createElement('button');b.className='b3';b.textContent=c;b.onclick=()=>{if(G.lock)return;fx.tap();b.classList.add('u');cu.push({c,b});dr();if(cu.length==ch.length){if(cu.map(x=>x.c).join('')==w)A.hit(1,sl);else{A.hit(0,sl);setTimeout(()=>{cu.forEach(x=>x.b.classList.remove('u'));cu=[];dr()},400)}}};$('#tl2').appendChild(b)});dr()},
-life(d,r,A){const IT=[['قلم',5],['كراسة',12],['شوكولاتة',8],['عصير',10],['كتاب',35],['لعبة',60],['حقيبة',120]],[nm,p0]=pk(r,IT.slice(0,Math.min(7,3+Math.floor(d/2)))),k=ri(r,0,d<3?0:d<5?1:d<8?2:3);let q,a;const F=x=>AR(x)+' ج';
+life(d,r,A){const IT=[['قلم',5],['كراسة',12],['شوكولاتة',8],['عصير',10],['كتاب',35],['لعبة',60],['حقيبة',120]],[nm,p0]=pk(r,IT.slice(0,Math.min(7,3+Math.floor(d/2)))),k=G.v!=null?G.v:ri(r,0,d<3?0:d<5?1:d<8?2:3);let q,a;const F=x=>AR(x)+' ج';
  if(!k){const n=ri(r,1,3),t=n*p0,pay=[10,20,50,100,200,500].find(x=>x>t);q=`اشتريت ${AR(n)} من ${nm} بسعر ${AR(p0)} جنيه للواحد ودفعت ${AR(pay)} جنيه. كم الباقي؟`;a=pay-t}
  else if(k==1){const b=p0*ri(r,2,9)+ri(r,0,p0-1);q=`معك ${AR(b)} جنيه، وسعر ${nm} ${AR(p0)} جنيه. كم قطعة تستطيع شراءها؟`;a=Math.floor(b/p0)}
  else if(k==2){const p=20*ri(r,2,10),pc=pk(r,[10,20,25,50]);q=`${nm} سعرها ${AR(p)} جنيه وعليها خصم ${AR(pc)}٪. كم تدفع؟`;a=p-p*pc/100}
@@ -530,7 +584,6 @@ mast(d,r,A){
 
   const renderCurrent = ()=>{
     histEl.innerHTML = '';
-    // الأسطر السابقة
     tries.forEach(t=>{
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;gap:6px;align-items:center;background:#0b0630;padding:8px 14px;border-radius:14px;box-shadow:0 0 12px #a855f766';
@@ -545,7 +598,6 @@ mast(d,r,A){
       row.appendChild(fb);
       histEl.appendChild(row);
     });
-    // السطر الحالي
     if(!over && tries.length < maxTries){
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;gap:6px;align-items:center;background:#1e1b4b;padding:8px 14px;border-radius:14px;border:2px dashed #a855f7';
